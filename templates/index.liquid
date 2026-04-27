@@ -1,0 +1,42 @@
+<div class="hero-section section fade-in-up">
+  <div class="container">
+    <h1>Welcome to {{ shop.name }}</h1>
+    <p>Premium products with Apple-esque minimalism.</p>
+    <a href="#products" class="button">Shop Now</a>
+  </div>
+</div>
+
+<div class="bento-grid section" id="products">
+  <div class="container">
+    <div class="grid">
+      {% for product in collections.all.products limit: 6 %}
+        <div class="product-card fade-in-up">
+          <img src="{{ product.featured_image | img_url: 'medium' }}" 
+               srcset="{{ product.featured_image | img_url: 'small' }} 300w,
+                       {{ product.featured_image | img_url: 'medium' }} 600w,
+                       {{ product.featured_image | img_url: 'large' }} 1200w"
+               sizes="(max-width: 768px) 280px, 300px"
+               alt="{{ product.title }}" loading="lazy">
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.price | money }}</p>
+          <a href="{{ product.url }}" class="button">View Product</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  });
+
+  document.querySelectorAll('.fade-in-up').forEach(el => {
+    observer.observe(el);
+  });
+</script>

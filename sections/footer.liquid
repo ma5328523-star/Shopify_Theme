@@ -1,0 +1,11 @@
+<div class="footer__inner container">
+  <div class="footer__links">
+    {% for link in linklists.footer.links %}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {% endfor %}
+  </div>
+  <div class="footer__social">
+    <!-- Add social links here -->
+  </div>
+  <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+</div>

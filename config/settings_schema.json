@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "primary_color",
+        "label": "Primary Color",
+        "default": "#007bff"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading_font",
+        "label": "Heading Font",
+        "default": "Inter"
+      }
+    ]
+  }
+]

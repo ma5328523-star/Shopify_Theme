@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ shop.locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description | default: shop.description }}">
+  {{ content_for_header }}
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
+  <style>
+    :root {
+      --primary-color: #007bff; /* Premium accent color */
+      --spacing-unit: 1rem;
+      --transition-duration: 0.3s;
+      --border-radius: 16px;
+    }
+  </style>
+</head>
+<body class="body">
+  <header class="header header--sticky">
+    {% section 'header' %}
+  </header>
+  <main class="main">
+    {{ content_for_layout }}
+  </main>
+  <footer class="footer">
+    {% section 'footer' %}
+  </footer>
+  <nav class="bottom-nav">
+    <a href="{{ shop.url }}">Home</a>
+    <a href="{{ routes.search_url }}">Search</a>
+    <a href="{{ routes.cart_url }}">Cart</a>
+    <a href="{{ routes.account_url }}">Account</a>
+  </nav>
+  <script src="{{ 'theme.js' | asset_url }}"></script>
+</body>
+</html>
